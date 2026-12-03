@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e74b35">
+  <title>RapidExpress | Gestión de envíos</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir al contenido</a>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="RapidExpress, gestión de envíos"><span>Rapid<span class="brand-light">Express</span><small>GESTIÓN DE ENVÍOS</small></span></a>
+    <nav aria-label="Navegación principal">
+      <button class="nav-item active" data-view="clientes" aria-current="page">Clientes</button>
+      <button class="nav-item" data-view="repartidores">Repartidores</button>
+      <button class="nav-item" data-view="envios">Envíos</button>
+      <button class="nav-item" data-view="consultas">Consultas</button>
+    </nav>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span>Gestión de envíos <span class="breadcrumb">/ <span id="breadcrumb">Clientes</span></span></span><span class="connection" id="connection"><i></i> Conectando…</span></header>
+    <main id="main" tabindex="-1">
+      <div class="page-heading"><div><h1 id="page-title">Clientes</h1><p id="page-description" class="muted">Administración de clientes y sus direcciones.</p></div><button id="refresh" class="button secondary"><span aria-hidden="true">↻</span> Actualizar</button></div>
+      <div id="global-error" class="notice error" role="alert" hidden></div>
+      <section id="crud-view" aria-label="Administración de registros">
+        <div class="panel"><div class="panel-toolbar"><form id="search-form" class="search-form" role="search"><label for="search" class="sr-only">Buscar registros</label><input id="search" type="search" placeholder="Nombre, DUI, correo o departamento…" maxlength="180"><button class="button secondary" type="submit">Buscar</button><button class="text-button" type="button" id="clear-search">Limpiar</button></form><button id="create" class="button primary">+ Nuevo cliente</button></div><div id="crud-table" class="table-container" aria-live="polite"><div class="loading">Cargando registros…</div></div><div id="crud-pagination" class="pagination"></div></div>
+      </section>
+      <section id="consultas-view" hidden aria-label="Consultas con filtros">
+        <div class="query-tabs" role="group" aria-label="Tipo de consulta"><button class="query-tab active" data-query="clientes">Clientes destacados</button><button class="query-tab" data-query="entregas">Entregas por repartidor</button><button class="query-tab" data-query="envios">Envíos en proceso</button><button class="query-tab" data-query="repartidores">Disponibilidad por zona</button><button class="query-tab" data-query="pagos">Pagos por revisar</button></div>
+        <div class="panel filters-panel"><div class="filter-heading"><h2 id="query-title">Clientes destacados</h2><p id="query-description" class="muted"></p></div><form id="query-form"><div id="query-fields" class="form-grid"></div><div class="filter-actions"><button class="button primary" type="submit">Aplicar filtros <span aria-hidden="true">↗</span></button><button class="text-button" type="button" id="reset-query">Restablecer</button></div></form></div>
+        <div class="panel"><div class="results-heading"><h2>Resultados de la consulta</h2><span class="muted" id="query-count"></span></div><div id="query-table" class="table-container" aria-live="polite"></div><div id="query-pagination" class="pagination"></div></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="editor" aria-labelledby="editor-title"><div class="dialog-heading"><div><p class="eyebrow">GESTIÓN DE REGISTROS</p><h2 id="editor-title">Nuevo cliente</h2></div><button class="icon-button" data-close="editor" aria-label="Cerrar formulario">×</button></div><form id="editor-form"><div id="editor-fields" class="form-grid"></div><div id="form-error" class="notice error" role="alert" hidden></div><div class="dialog-actions"><button class="button secondary" type="button" data-close="editor">Cancelar</button><button class="button primary" type="submit" id="save">Guardar registro</button></div></form></dialog>
+  <dialog id="details" aria-labelledby="details-title"><div class="dialog-heading"><div><p class="eyebrow">INFORMACIÓN DEL REGISTRO</p><h2 id="details-title">Detalle</h2></div><button class="icon-button" data-close="details" aria-label="Cerrar detalle">×</button></div><div id="details-content"></div><div class="dialog-actions"><button class="button secondary" data-close="details">Cerrar</button></div></dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title"><div class="dialog-heading"><h2 id="delete-title">Eliminar registro</h2><button class="icon-button" data-close="delete-dialog" aria-label="Cancelar eliminación">×</button></div><p id="delete-description"></p><p class="muted">Esta acción elimina el registro de la base de datos.</p><div id="delete-error" class="notice error" role="alert" hidden></div><div class="dialog-actions"><button class="button secondary" data-close="delete-dialog">Cancelar</button><button class="button danger" id="confirm-delete">Eliminar registro</button></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

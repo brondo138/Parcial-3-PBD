@@ -1,0 +1,23 @@
+# Dependencias
+node_modules/
+
+# Compilación
+dist/
+build/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Registros
+*.log
+
+# Pruebas
+coverage/
+
+# Archivos temporales
+tmp/
+
+# macOS
+.DS_Store
