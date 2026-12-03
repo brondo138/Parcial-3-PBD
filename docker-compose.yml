@@ -2,7 +2,7 @@ name: rapidexpress
 
 services:
   rapidexpress:
-    container_name: rapidexpress
+    container_name: u20241471
     build: .
     ports:
       - "${PORT:-3000}:3000"
